@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 48px 20px;
+  color: #293241;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.9), transparent 30%),
+    #e8edf2;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.header {
+  margin: 0 auto 28px;
+  color: #34495e;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.app {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid rgba(52, 73, 94, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 50px rgba(43, 62, 80, 0.12);
+}
+
+.icons {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  color: #748397;
+}
+
+.icons i {
+  cursor: pointer;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.icons i:hover {
+  color: #3478a8;
+  transform: translateY(-1px);
+}
+
+.app > div > .icons {
+  margin-bottom: 12px;
+  color: #3478a8;
+}
+
+.note {
+  overflow: hidden;
+  margin-top: 14px;
+  border: 1px solid #e5dfc9;
+  border-radius: 12px;
+  background: #fffdf4;
+  box-shadow: 0 5px 14px rgba(76, 69, 43, 0.07);
+}
+
+.date {
+  display: block;
+  padding: 14px 18px 10px;
+  color: #87909a;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.note > .icons {
+  padding: 0 18px 8px;
+}
+
+.markdown-body {
+  display: block;
+  width: 100%;
+  min-height: 170px;
+  padding: 12px 18px 20px;
+  resize: vertical;
+  border: 0;
+  border-top: 1px solid #f0ead7;
+  outline: none;
+  color: #34495e;
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(113, 145, 169, 0.16) 32px
+  );
+  font: 1rem/2rem "Segoe UI", Tahoma, sans-serif;
+}
+
+.markdown-body:focus {
+  border-top-color: #b9d1e2;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 30px 14px;
+  }
+
+  .app {
+    padding: 14px;
+  }
+
+  .markdown-body {
+    min-height: 140px;
+  }
+}
