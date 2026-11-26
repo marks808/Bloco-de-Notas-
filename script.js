@@ -1,12 +1,9 @@
-// ==============================
 // 1. DADOS
-// ==============================
+
 // Lê as notas salvas no navegador. Se não existir nada, começa com lista vazia.
 let notas = JSON.parse(localStorage.getItem("notas")) || [];
 
-// ==============================
 // 2. ELEMENTOS DA PÁGINA
-// ==============================
 const app = document.getElementById("notesApp");
 const botaoAdd = document.getElementById("addNote");
 const molde = document.getElementById("noteTemplate");
@@ -15,9 +12,7 @@ const molde = document.getElementById("noteTemplate");
 const lista = document.createElement("div");
 app.appendChild(lista);
 
-// ==============================
 // 3. FUNÇÕES
-// ==============================
 
 // Salva o array inteiro no navegador
 function salvar() {
@@ -37,7 +32,7 @@ function renderizar() {
     const texto = clone.querySelector("textarea");
     const iconeCheck = clone.querySelector(".fa-check");
     const iconeLapis = clone.querySelector(".fa-pencil");
-    // const lixeira = clone.querySelector(".fa-trash-o");  // use no passo "excluir"
+    const lixeira = clone.querySelector(".fa-trash-o");
 
     // Preenche com os dados da nota
     data.textContent = new Date(nota.criadaEm).toLocaleString("pt-BR");
@@ -64,6 +59,9 @@ function renderizar() {
 
     // TODO (próximo passo): ao clicar na lixeira, remover a nota pelo id
     // usando notas.filter(...), depois salvar() e renderizar().
+    lixeira.addEventListener("click", function () {
+      excluirNota(nota.id);
+    });
 
     lista.appendChild(clone);
   });
@@ -81,10 +79,16 @@ function adicionarNota() {
   salvar();
   renderizar();
 }
-
-// ==============================
+function excluirNota(id) {
+  // Filtra o array para remover a nota com o id correspondente
+  notas = notas.filter(function (nota) {
+    return nota.id !== id;
+  });
+  salvar();
+  renderizar();
+}
 // 4. EVENTOS E INÍCIO
-// ==============================
+
 botaoAdd.addEventListener("click", adicionarNota);
 
 renderizar(); // desenha as notas salvas assim que a página abre
