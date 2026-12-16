@@ -33,18 +33,7 @@ Um bloco de notas simples feito com **HTML, CSS e JavaScript puro**, sem framewo
 ```
 
 ## 🚀 Como executar
-
-Não precisa instalar nada.
-
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/seu-usuario/seu-repositorio.git
-   ```
-2. Entre na pasta:
-   ```bash
-   cd seu-repositorio
-   ```
-3. Abra o arquivo `index.html` no navegador (duplo clique ou arraste para a janela).
+Basta entrar no link https://bloco-de-notas-ten.vercel.app/ para acessar o aplicativo
 
 > O Font Awesome é carregado por CDN, então é preciso estar conectado à internet para ver os ícones.
 
@@ -57,7 +46,7 @@ Não precisa instalar nada.
 
 ## 🗺️ Próximos passos
 
-- [ ] Excluir notas
+- [x] Excluir notas
 - [ ] Buscar notas pelo texto
 - [ ] Ordenar por data (mais recentes primeiro)
 - [ ] Suporte a Markdown no texto
